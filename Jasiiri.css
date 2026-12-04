@@ -1,0 +1,2611 @@
+/********* NOTES *********//*
+
+
+
+
+Created by Oddyx #423458 on July 12th, 2026
+Finished on August 16th, 2026
+
+
+
+
+//******* PLACEHOLDERS *******//*
+
+
+
+
+Use Ctrl+F / Cmd+F to replace the placeholders below ↓↓
+
+
+
+
+----- MANDATORY TO REPLACE ----- 
+
+
+
+
+"DisplayFont"    - changes the font of display/header text
+"BodyFont"       - changes the font of body/regular text 
+"ImageURL"       - links to an external image source
+"FontURL"        - links to an external font source
+"UserID"         - placeholder for your Member ID. Replace with numbers only; no # needed!
+"Cave#/Cave1"    - placeholder for each cave ID (**search for Cave1, Cave2, and Cave3) 
+
+
+
+
+----- EXTRAS -----
+
+
+
+
+"LogoURL"        - a linked image used to replace the Lioden logo
+"CorrectName"    - inputs used for replacing king names visually (6 total)
+                (used to fix grammar on king names ending in S/clarity purposes for symbol-heavy king names)
+
+
+
+
+//******** SETUP **********/
+
+
+
+
+/* Font(s) */
+
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Firjar:wght@100..800&display=swap');
+
+
+
+
+/* Background Image & Default Font */
+
+
+
+
+body {
+	background: url('https://i.postimg.cc/DfDdGfsz/photo-1519414442781-fbd745c5b497(1).png') center center fixed;
+	background-size: cover;
+	font-family: "Firjar", sans-serif;
+    width: 100%;
+    /* Default Link Colour */
+    a:link, a:visited {
+        color: #6694D3;
+    }
+    /* Default Link Colour (when hovering) */
+    a:hover {
+        color: #AAAAA8;
+    }
+}
+
+
+
+
+/* Primary Panel (Main Colour Behind Everything) */
+
+
+
+
+.container.main {
+    background: rgba(37, 32, 41, 0.5);   
+    color: #BBAAA1; /* << Defualt text colour & territory desc. text colour */
+	box-shadow: none;
+	border: 3px solid #252029;
+	border-radius: 21px;
+}
+
+
+
+
+/* Colour Behind Right (>>) Panels */
+
+
+
+
+.sidebar {
+    background: none;
+    border: 0px solid #FFFFFF;
+    border-right: none; /* << Do Not Edit! */
+}
+
+
+
+
+/* DO NOT EDIT (use Primary Panel above instead!) - Colour Behind (<<) Left Panels */
+
+
+
+
+.col-md-9 {
+    background: none;
+    border: none;
+}
+
+
+
+
+/* Scrollbar - Entire Page */
+
+
+
+
+html ::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+
+
+html ::-webkit-scrollbar-track {
+	background: #62636D;
+	border-radius: 7px;
+}
+
+
+
+
+html ::-webkit-scrollbar-thumb {
+	background: #252029;
+    border-radius: 7px;
+}
+
+
+
+
+/* ******** (<<<) LEFT SIDE / MAIN PANELS ******** */
+
+
+
+
+/* ----- TOPBAR ("Welcome back, PlayerName," SB/GB count, etc.) ----- */
+
+
+
+
+.topbar {
+	background: rgba(37, 32, 41, 0.5);
+    color: #252029;
+	font-family: "Firjar", sans-serif;
+    font-weight: bold;
+    letter-spacing: 0px;
+	border: 1px solid #252029;
+	border-top: none;
+	border-radius: 15px;
+    /* Topbar - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Topbar - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* ----- LOGO REPLACER ----- */
+
+
+
+
+div.container.main>div:nth-child(1)>nav>div.navbar-header>a>img {
+    content: url("https://i.postimg.cc/FHtKdNGs/Jasiiri-LOGO.png"); /* << If you don't want to replace the logo, set it to "none" with NO QUOTES */
+}
+
+
+
+
+/* ----- NAVBAR ----- */
+
+
+
+
+.navbar {
+	background: rgb(37, 32, 41);
+    color: #62636D;
+	font-family: "Firjar", sans-serif;
+    font-weight: normal;
+    letter-spacing: 0px;
+	border: none;                         /* << If the Primary Panel has NO border, use this & set the input below to none! */
+	border-bottom: 2px solid #252029;   /* << If the Primary Panel DOES have a border, use this & set the input above to none! */
+	border-top: none;
+	border-radius: 15px;
+}
+
+
+
+
+/* Navbar Buttons */
+
+
+
+
+.navbar li a {
+	color: #62636D !important;
+    height: 50px;
+    padding: 16px 22px;  /* << Do Not Edit! This line centers the text :) */
+}
+
+
+
+
+/* Navbar Buttons (when hovering) */
+
+
+
+
+.navbar li a:hover {
+	background: rgba(101, 49, 26, 1)!important;
+    color: #BBAAA1 !important;
+	border-bottom: none;
+	border-radius: 15px;
+}
+
+
+
+
+/* ----- HOME/DEN AND BOOKMARK BAR ----- */
+
+
+
+
+.breadcrumb, .breadcrumb .active {
+	background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1));
+	color: #62636D;
+    height: 36px;
+    padding-top: 4px;
+    border: 2px solid #252029;
+	border-radius: 15px;
+	font-family: "Firjar", sans-serif;
+    font-weight: normal;
+    box-sizing: border-box;
+    /* Home/Den & Bookmark Bar - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8 !important;
+    }
+    /* Home/Den & Bookmark Bar - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3 !important;
+    }
+}
+
+
+
+
+.breadcrumb .active {
+	background: none;
+    border: none;
+}
+
+
+
+
+/* Grammar Fix - Home / KingName's Den */
+
+
+
+
+.breadcrumb-item.active:before {
+    visibility: visible;  /* << Do Not Edit! */
+    font-size: 13px;      /* << Do Not Edit! */
+}
+
+
+
+
+.breadcrumb-item.active {
+    font-size: 13px;  /* << If using the grammar fix below, set to "0px" */
+}
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+.breadcrumb-item.active:after {
+    content: "CorrectName' Den";
+    visibility: visible;
+    font-size: 13px;
+}
+
+
+
+
+/* ----- BOOKMARK BUTTON ----- */
+
+
+
+
+input.floatright {
+	background: rgba(187, 170, 161, 0.5) !important;
+	color: #BBAAA1 !important;
+    font-family: "Firjar", sans-serif;
+    height: 24px;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px;
+    text-shadow: none;
+}
+
+
+
+
+/* Bookmark Button (when hovering) */
+
+
+
+
+input.floatright:hover {
+	background: rgba(101, 49, 26, 1 ) !important;
+	color: #BBAAA1 !important;
+    height: 24px;
+    text-shadow: none;
+}
+
+
+
+
+/* ----- NOTIFICATIONS ----- */
+
+
+
+
+/* All Page Notifications (Hunting, Patrolling, Treasure Hunting Notifs, etc.) //
+
+
+
+
+ NOTE: - These settings will affect the default style(s) for all notifications unless otherwise specified
+       - For individual notificaiton styles, check out the Extra Code Snippets CSS file. */
+
+
+
+
+div.alert, .alert-success, .alert-danger {
+	background: rgb(101, 49, 26, 0.5) !important;
+	color: #BBAAA1;
+    border: 1px solid #65311A;
+	border-radius: 15px;
+    letter-spacing: 1px;
+	font-family: "Firjar", sans-serif;
+    font-weight: normal;
+    box-sizing: border-box;
+    /* All Notifications - Link Colour */
+    a:link, a:visited {
+        color: #BBAAA1;
+    }
+    /* All Notifications - Link Colour (when hovering) */
+    a:hover {
+        color: #65311A;
+    }
+}
+
+
+
+
+/* Client-Side Notifications (The pop-up when expanding territory, beetle/frozen slots, etc.) */
+
+
+
+
+div.alert.alert-warning.center {
+	background: linear-gradient(to left, rgba(102, 148, 211, 1), rgba(170, 170, 168, 0.5), rgba(170, 170, 168, 1)) !important;
+	color: #252029;
+    border: 1px solid #252029;
+	border-radius: 15px;
+	font-family: "Firjar", sans-serif;
+    font-weight: normal;
+    text-align: left;
+    height: 38px;
+    margin-bottom: 16px; /* << Do Not Edit! */
+    box-sizing: border-box;
+}
+
+
+
+
+/* Client-Side Notification Button */
+
+
+
+
+div.alert.alert-warning.center .button {
+    height: 27px;
+    float: right;
+    margin: -44px -12px;
+    justify-content: reverse;
+}
+
+
+
+
+/* ----- KING NAME ----- */
+
+
+
+
+h1 {
+    color: #252029;
+    font-size: 70px;     /* << If using the grammar fix below, set to 0px */
+    font-weight: 400;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 0px;
+    text-align: center;
+    -webkit-text-stroke: 0px #FFFFFF;
+    text-shadow: 0px #FFFFFF;
+    font-family: "Firjar", sans-serif;
+    visibility: visible; /* << If using the grammar fix below, set to "hidden" */
+}
+
+
+
+
+/* Grammar Fix - King Name */
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+h1:after {
+    content: "CorrectName' Den"; 
+    color: #FFFFFF;
+    font-size: 70px;
+    font-weight: 400;
+    margin: 0px;
+    padding: 0px;
+    letter-spacing: 0px;
+    text-align: center;
+    -webkit-text-stroke: 0px #FFFFFF;
+    text-shadow: 0px #FFFFFF;
+    font-family: 'DisplayFont';
+    visibility: visible;
+}
+
+
+
+
+
+
+
+
+/* DEFAULT HEADERS / FOOTERS //
+
+
+
+
+NOTE: - These settings will affect the headers/footers for ALL tables and panels.
+      - For individual header/footer styles per panel, check out the Extra Code Snippets CSS file. */ 
+
+
+
+
+.top, th {
+	background: rgb(37, 32, 41)!important;
+	color: #62636D !important;
+    border: 1px solid #252029 !important;
+	border-radius: 13px;
+}
+
+
+
+
+.bottom, th {
+	background: rgb(37, 32, 41) !important;
+	color: #62636D !important;
+    border: 1px solid #252029 !important;
+	border-radius: 13px;
+    /* Removes Link Underline on Footers */
+    a:link, a:visited {
+        text-decoration: none !important;
+    }
+}
+
+
+
+
+/* ----- ABOUT TABLE / KING OVERVIEW TABLE ----- */
+
+
+
+
+/* Panel Behind About Table */
+
+
+
+
+#about.table {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    border: 1px solid #252029;
+    border-collapse: separate; /* << If border-radius is NOT 0, change "collapse" to "separate" */
+    border-radius: 15px;
+    /* About Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+        text-decoration: none;
+    }
+    /* About Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+    
+/* King Preview Image */
+
+
+
+
+div#lion_image {
+    width: 200px;
+    height: 200px;
+    margin: 16px 0px;
+    margin-left: 8px;
+    border: 0px solid #62636D;
+    border-radius: 15% !important;  /* << Adjusts the roundness/shape of your king's image */
+    overflow: hidden;
+    opacity: 1;
+}
+
+
+
+
+/* Info Categories ("Level," "Stats," "Branch," etc.) */
+
+
+
+
+#about.table .inner-table td.left {
+    background: rgb(37, 32, 41, 1);
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 0px solid #62636D;
+    border-radius: 15px;
+}
+
+
+
+
+/* King Info (Level #, Stats #, Branch Name, etc.) */
+
+
+
+
+#about.table .inner-table td.right {
+    background: rgb(98, 99, 109, 0.5);
+    color: #252029;
+    font-family: "Firjar", sans-serif;
+    border: 0px solid #62636D;
+    border-left: none;
+    border-radius: 15px;
+}
+
+
+
+
+#about.table td.right td {
+    padding: 7px 7px; /* << Changes the spacing of the info categories AND info */
+}
+
+
+/* CHANGES "Subordinate Males" TO "Sub Males" */
+
+
+#about.table tr:nth-child(5) td.left:nth-child(3) b {
+    font-size: 0px;
+    visibility: hidden;
+}
+
+
+#about.table tr:nth-child(5) td.left:nth-child(3) b:after {
+    content: "Sub Males:";
+    font-size: 14px;
+    visibility: visible;
+}
+
+
+
+
+/* Grammar Fix - About Table "There are X lions with mutations in Kingname's pride" */
+
+
+
+
+#about.table td.bottom a {
+    font-size: 14px; /* << If using the grammar fix below, set to "0px" */
+}
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+#about.table td.bottom b {
+    font-size: 14px;
+}
+
+
+
+
+#about.table td.bottom b:before{
+    content: "There are ";
+}
+
+
+
+
+#about.table td.bottom b:after {
+    content: " with mutations in CorrectName' pride."; 
+}
+
+
+
+
+
+
+
+
+/* ----- PLAYER INFO TABLE ----- */
+
+
+
+
+/* Panel Behind Info Table */
+
+
+
+
+#player.table {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #62636D;
+    border: 2px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+    font-family: "Firjar", sans-serif;
+    /* Player Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Player Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+#player.table tr:last-child {
+    border: 1px solid #252029; /* << Use this to adjust footer borders! */
+}
+
+
+
+
+#player.table .right_odd {
+    background: none !important;
+    font-family: "Firjar", sans-serif; !important;
+    border-radius: 15px !important;
+}
+
+
+
+
+/* Grammar Fix - Player Table "KingName's Player" */
+
+
+
+
+td.top div.floatright small:after {
+    visibility: hidden; /* Do Not Edit! */
+    font-size: 0px;     /* Do Not Edit! */
+}
+
+
+
+
+.top small {
+    font-size: 12.75;       /* << If using the grammar fix below, set to "0px" */
+}
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+td.top small:after {
+    content: "CorrectName' Player";
+}
+
+
+
+
+
+
+
+
+/* Date Categories/Titles (Joined/Last Active) */
+
+
+
+
+#player.table .inner-table td.left {
+    background: rgb(37, 32, 41);
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 0px solid #1d1c19;
+    border-radius: 15px;
+}
+
+
+
+
+/* Date Colours (YYYY-MM-DD 00:00:00) */
+
+
+
+
+#player.table .inner-table td.right {
+    background: rgba(98, 99, 109, 0.5);
+    color: #252029;
+    font-family: "Firjar", sans-serif;
+    border: 0px solid #62636D;
+    border-left: none;
+    border-radius: 15px;
+}
+
+
+
+
+/* Player Table Horizontal Divider */
+
+
+
+
+#player.table hr {
+    border-top: 2px solid #62636D !important;
+    border: none; /* << Do Not Edit! */
+    width: 70%;   /* << Adjusts the length of the horizontal divider */
+}
+
+
+
+
+/* Show/Hide Player Table Link Icons (Icons for Message, Send Gift!, Create Trade, etc.) */
+
+
+
+
+#player.table div.xlarge img, #player.table p.center img {
+    height: auto; /* << "Auto" for visible, "0" for hidden */
+}
+
+
+/* Removes Extra "Notificaiton" Tab for September */
+
+
+.table.table:nth-child(2) {
+    text-align: left;
+}
+
+
+.table.table td.left.b.center {
+    visibility: hidden;
+    padding: 0px;
+    font-size: 0px;
+    height: 0px;
+}
+
+
+td.right.center {
+    border: 0px solid #1d1c19;
+    border-top: none;
+}
+
+
+/* Icon Divider ":|:" Between Player Table Links */
+
+
+
+
+#player.table span.text-muted {
+    color: #ffffff;
+    visibility: hidden;   /* << Change to "visible" to show original divider ":|:" */
+    font-size: 0px;       /* << "16px" if set to visible, "0px" if set to hidden! */
+}
+
+
+
+
+/* Icon Divider Replacement */
+
+
+
+
+#player.table span.text-muted:after {
+    content: "✾";   /* << Enter replacement symbol/text between quotes. If you don't want to replace it with anything, set it to "none" with NO QUOTES */ 
+    visibility: visible;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    font-size: 18px;
+    height: 20px;
+    width: 20px;
+}
+
+
+
+
+/* User Tag/Profile Picture */
+
+
+
+
+#player.table td.right:last-child img {
+    border: 0px solid #683f3c;
+	border-radius: 15px !important;
+	overflow: hidden;    
+}
+
+
+
+
+/* ----- UNSORTED, NESTING/PREGNANT LIONESSES, AND OVERVIEW ----- */
+
+
+
+
+/* Unsorted - Main Panel */
+
+
+
+
+a[href$="unsorted.php?id=389625"]>.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Unsorted - Main Panel (when hovering) */
+
+
+
+
+a[href$="unsorted.php?id=389625"]>.cave-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Unsorted - Image */
+
+
+
+
+a[href$="unsorted.php?id=389625"]>.cave-grid img {
+    content: url(https://i.postimg.cc/G25tgrQt/7thlionlands-Day.png);
+    object-fit: cover;
+    height: 55px;
+}
+
+
+
+
+/* Nesting - Main Panel //
+
+
+
+
+ NOTE: - The nesting cave style(s) will also affect the default style of ALL caves! 
+       - This includes Unsorted, Nesting/Pregnant Lionesses, Overview, and all lion caves */
+
+
+
+
+.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #d4cfc4;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #d4cfc4;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Nesting - Main Panel (when hovering) */
+
+
+
+
+.cave-grid:hover {
+     background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Nesting - Image */
+
+
+
+
+.cave-grid img {
+    content: url(https://i.postimg.cc/GpkG8Bd7/Cave-BG.png);
+    object-fit: cover;
+    height: 55px;
+}
+
+
+
+
+/* Overview - Main Panel */
+
+
+
+
+a[href$="overview.php?id=389625"]>.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Overview - Main Panel (when hovering) */
+
+
+
+
+a[href$="overview.php?id=389625"]>.cave-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 90px;
+    width: 250px;
+	overflow: hidden;
+}
+
+
+
+
+/* Overview - Image */
+
+
+
+
+a[href$="overview.php?id=389625"]>.cave-grid img {
+    content: url(https://i.postimg.cc/pX6Dgbsq/legacy-savanna.png);
+    object-fit: cover;
+    height: 55px;
+}
+
+
+
+
+/* ----- CAVES & MOUNDS ----- //
+
+
+
+
+NOTE: - To find your cave ID, click on your cave and locate the number at the end of the address bar.
+      - It will look something like "...cave.php?id=NUMBER"
+      - Replace "Cave1" with the number you find. Do this for each cave :)
+
+
+
+
+/* Cave 1 - Main Panel */
+
+
+
+
+a[href$="313888"]>div.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 160px;
+	overflow: hidden;
+}
+
+
+
+
+/* Cave 1 - Main Panel (when hovering) */
+
+
+
+
+a[href$="313888"]>div.cave-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* Cave 1 - Image */
+
+
+
+
+a[href$="313888"]>div.cave-grid img {    
+    content: url(https://static.lioden.com/images/dynamic/backgrounds/Tanganyika.png);
+    object-fit: cover;
+    height: 125px;
+}
+
+
+
+
+/* Cave 2 - Main Panel */
+
+
+
+
+a[href$="381423"]>div.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 160px;
+	overflow: hidden;
+}
+
+
+
+
+/* Cave 2 - Main Panel (when hovering) */
+
+
+
+
+a[href$="381423"]>div.cave-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* Cave 2 - Image */
+
+
+
+
+a[href$="381423"]>div.cave-grid img {    
+    content: url(https://static.lioden.com/images/dynamic/backgrounds/solitude.png);
+    object-fit: cover;
+    height: 125px;
+}
+
+
+
+
+/* Cave 3 - Main Panel */
+
+
+
+
+a[href$="391003"]>div.cave-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    height: 160px;
+	overflow: hidden;
+}
+
+
+
+
+/* Cave 3 - Main Panel (when hovering) */
+
+
+
+
+a[href$="391003"]>div.cave-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* Cave 3 - Image */
+
+
+
+
+a[href$="391003"]>div.cave-grid img {    
+    content: url(https://static.lioden.com/images/dynamic/backgrounds/raffle_kubu_island.png);
+    object-fit: cover;
+    height: 125px;
+}
+
+
+
+
+/* Mounds - Main Panel */
+
+
+
+
+.mound-grid {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+	overflow: hidden;
+}
+
+
+
+
+/* Mounds - Main Panel (when hovering) */
+
+
+
+
+.mound-grid:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #d4cfc4;
+}
+
+
+
+
+/* Mounds - Image */
+
+
+
+
+.mound-grid img {
+    content: url(https://static.lioden.com/images/items/Beetles/EVENTBEETLE_oryctesnasicornis.png);
+    height: 80px;
+    width: 90px;
+    object-fit: cover;
+    margin: 0px;
+}
+
+
+
+
+/* ----- RECLAIM TABLE ----- */
+
+
+
+
+#reclaim.table {
+    background: rgb(37, 32, 41)!important;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+    align-content: center;
+    justify-content: center;
+   
+}
+
+
+
+
+#reclaim.table td.left.b {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1));
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-left: none;
+    border-right: none;
+    border-radius: 15px;
+    
+}
+
+
+
+
+#reclaim.table select {
+    margin: 1px 30px;
+    height: 25px;
+    width: 100%;
+}
+
+
+
+
+/* ----- SPARRING PANEL ----- */
+
+
+
+
+#sparring.table {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+    /* Player Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Player Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* Sparring Table - Colour Behind Input & Button */
+
+
+
+
+#sparring.table td.right_odd:last-child {
+    background: none;
+}
+
+
+
+
+/* Sparring Table "Spar!" Button */
+
+
+
+
+#sparring.table input {
+	background: rgba(187, 170, 161, 0.5) !important;
+	color: #BBAAA1 !important;
+    font-family: "Firjar", sans-serif;
+    height: 24px;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px;
+    text-shadow: none;
+}
+
+
+
+
+/* Sparring Table "Spar!" Button (when hovering) */
+
+
+
+
+#sparring.table input:hover {
+	background: rgb(101, 49, 26);
+	color: #BBAAA1;
+}
+
+
+/* ----- CLEANS UP SPARRING TABLE ----- */
+
+
+/* Hides Default Splash Text ("Sparring with a sub male costs 10% energy - make sure you have it spare!") */
+
+
+#sparring.table td.right_odd .xsmall {
+    font-size: 0px;
+    visibility: hidden;
+    overflow: hidden;
+}
+
+
+/* Affects Height of Splash Text */
+
+
+#sparring.table form {
+    margin-top: -17px;
+}
+
+
+/* Replacement Splash Text */
+
+
+#sparring.table td.right_odd .xsmall:after {
+    content: "Sparring with a sub male costs 10% energy!";
+    font-size: 12px;
+    visibility: visible;
+}
+
+
+
+
+/* ----- ATTACK THIS LION TABLE ----- */
+
+
+
+
+#attack.table {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+    /* Attack Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Attack Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* ----- ALLIES TABLE ----- */
+
+
+
+
+#allies.table {    
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+    /* Attack Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Attack Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* Grammar Fix - Allies Table "KingName's Recent Allies" */
+
+
+
+
+#allies.table td.top {
+    font-size: 15px;       /* << If using the grammar fix below, set to "0px" */
+}
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+#allies.table td.top:after {
+    content: "CorrectName' Recent Allies"; 
+    font-size: 15px;
+}
+
+
+
+
+/* Allies Table - Fixes duplicate horizontal divider */
+
+
+
+
+#allies.table tr:nth-child(3) {
+    visibility: hidden;
+    border-bottom: 2px solid #1d1c19;
+}
+
+
+
+
+#allies.table tr:nth-child(5) {
+    visibility: hidden;
+}
+
+
+
+
+/* ----- CLANS TABLE ----- */
+
+
+
+
+#clans.table, #clans.table td.top {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1));
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    border-collapse: separate;
+}
+
+
+
+
+/* Grammar Fix - Clans Table "KingName's Recent Allies" */
+
+
+
+
+#clans.table td.top {
+    font-size: 15px;    /* << If using the grammar fix below, set to "0px" */
+}
+
+
+
+
+/* << Delete this line to activate grammar fix!
+
+
+
+
+#clans.table td.top:after {
+    content: "CorrectName' Clan Memberships"; 
+    font-size: 15px;
+}
+
+
+
+
+/* ----- DYNASTY ROW (King Dynasty, Pride Dynasty, Achievements, Showcase, Beetle Book) ----- */
+
+
+
+
+/* Dynasty Row - Panels */
+
+
+
+
+div.row.dynastycollection div.left {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+    width: 200px;
+    margin-left: 6px;
+    height: 84px;    
+}
+
+
+
+
+/* Dynasty Row - Panels (when hovering) */
+
+
+
+
+div.row.dynastycollection div.left:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* Dynasty Row - Text */
+
+
+
+
+div.row.dynastycollection h3 {
+    color: #BBAAA1;
+    padding: 4px;
+    padding-bottom: 0px;
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+
+
+
+/* Dynasty Row - Text (when hovering) */
+
+
+
+
+div.row.dynastycollection div.left:hover h3 {
+    color: #BBAAA1;
+}
+
+
+
+
+/* Dynasty Row - Images */
+
+
+
+
+div.row.dynastycollection img {
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+
+
+
+/* Dynasty Row - Row Width (Allows Panels to Appear in One Line) */
+
+
+
+
+div.row.dynastycollection div {
+    width: 210px; /* << Adjust as needed! */
+}
+
+
+
+
+/* Dynasty Row - Hides the Showcase Tab */
+
+
+
+
+div.row.dynastycollection .col-md-4.col-sm-6.col-xs-6.mb-2.dynastylist:nth-child(4) {
+    height: 0px;
+    width: 0px;
+    visibility: hidden;
+    padding: 0px;
+    margin: 0px;
+}
+
+
+
+
+/* ----- USER BUTTONS (Breeding Requests, User Log, Attack History) ----- */
+
+
+
+
+.col.col-sm-4 div {
+    background: rgb(101, 49, 26);
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* User Buttons (when hovering) */
+
+
+
+
+.col.col-sm-4 div:hover {
+    background: rgba(101, 49, 26, 0.5);
+    color: #BBAAA1;
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+/* ----- "EDIT YOUR DETAILS" PANEL ----- */
+
+
+
+
+form table.table th, #editdetailspanel td.bottom {
+    border: 1px solid #252029 !important;
+    border-radius: 15px;
+    border-collapse: separate;
+    padding-left: 15px; /* << Aligns "Sparring" with other headers */
+}
+
+
+
+
+/* Your Details - Header Text */
+
+
+
+
+form table.table th a {
+    color: #62636D !important;
+    font-family: "Firjar", sans-serif;
+    border-bottom: none !important;
+}
+
+
+
+
+/* Your Details - Header Text (when hovering) */
+
+
+
+
+form table.table th a:hover {
+    color: #6694D3 !important;
+}
+
+
+
+
+/* Your Details - Save Button */
+
+
+
+
+#editdetailspanel td.bottom input {
+	background: rgb(101, 49, 26)!important;
+	color: #BBAAA1 !important;
+    font-family: "Firjar", sans-serif;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px;
+    text-shadow: none;
+}
+
+
+
+
+/* Your Details - Save Button (when hovering) */
+
+
+
+
+#editdetailspanel td.bottom input:hover {
+	background: rgb(98, 99, 109) !important;
+	color: #252029 !important;
+}
+
+
+
+
+/* Your Details - Colour Behind Categories ("Territory Description," "Player Name," etc.)  */
+
+
+
+
+#editdetailspanel table.table {
+    border: 1px solid #252029;
+    border-top: none;
+    padding-bottom: 0px;
+    
+}
+
+
+
+
+#editdetailspanel td.left {
+    font-family: "Firjar", sans-serif;
+    background: #252029;
+    border-radius: 15px;
+    text-align: right;
+    width: 175px;
+}
+
+
+
+
+/* Your Details - Colour Behind Category Information (Written Territory Desc., Your Player Name, etc.) */
+
+
+
+
+#editdetailspanel td.right {
+    background: rgba(98, 99, 109, 0);
+    font-family: "Firjar", sans-serif;
+    /* Player Table - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Player Table - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* Your Details - Colour Behind Text Inputs */
+
+
+
+
+#editdetailspanel td.right textarea, #editdetailspanel td.right input {
+    background: rgba(98, 99, 109, 0.5);
+    color: #252029;
+    border-radius: 15px;
+    width: 250px;
+}
+
+
+
+
+#editdetailspanel td.right select {
+    background: rgb(212, 207, 196);
+    color: #1d1c19;
+    width: 100px;
+}
+
+
+
+
+/* Your Details - Scrollbar */
+
+
+
+
+#editdetailspanel ::-webkit-scrollbar {
+	width: 8px;
+}
+
+
+
+
+#editdetailspanel ::-webkit-scrollbar-track {
+	background: #62636D;
+	border-radius: 15px;
+}
+
+
+
+
+#editdetailspanel ::-webkit-scrollbar-thumb {
+	background: #252029;
+    border-radius: 15px;
+}
+
+
+
+
+/* ------ ACCOUNT SETTINGS ----- */
+
+
+
+
+form div.left {
+    background: rgb(101, 49, 26);
+    border: 1px solid #BBAAA1;
+    border-radius: 15px;
+}
+
+
+
+
+form div.left a {
+    color: #BBAAA1;
+    font-family: "Firjar", sans-serif;
+}
+
+
+
+
+/* Account Settings (when hovering) */
+
+
+
+
+form div.left:hover {
+    background: rgb(101, 49, 26, 0.5);
+    a:link, a:visited {
+    color: #BBAAA1;
+    }
+}
+
+
+
+
+/******** RIGHT SIDE (>>>) / INFO PANELS ********/
+
+
+
+
+/* Shows/hides Arrows on Right Panel Headers */
+
+
+
+
+.sidebar h3 div.floatright {
+    visibility: hidden;  /* << "Visible" to show, "Hidden" to hide */
+}
+
+
+
+
+/* Sidebar Header Text Colour */
+
+
+
+
+.sidebar a h3, .sidebar h3 {
+    color: #BBAAA1;
+    font-size: 25px;
+    font-family: "Firjar", sans-serif;
+}
+
+
+
+
+/* Sidebar Header Text Colour (when hovering) */
+
+
+
+
+.sidebar a h3:hover {
+    color: #65311A;
+}
+
+
+
+
+/* All Sidebar Panels (Time, Currency, Energy/Hunger/EXP/IMP, etc.) //
+
+
+
+
+ NOTE: - These settings will affect the default style(s) for all notifications unless otherwise specified
+       - For individual notificaiton styles, check out the Extra Code Snippets CSS file. */
+
+
+
+
+.sidebar .panel {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    border: 1px solid #252029;
+    border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+    /* Time Panel - Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Time Panel - Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+
+
+
+/* ----- DAILY ENERGY BAR BUTTON ----- */
+
+
+
+
+.col-md-12.col-xs-6 .panel-default input {
+    background: rgb(37, 32, 41);
+    color: #62636D;
+    font-family: "Firjar", sans-serif;
+    padding: 4px;
+    padding-top: 5px;
+    width: 100%;
+    border: 1px solid #62636D;
+    border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+.col-md-12.col-xs-6 .panel-default input:hover {
+    background: rgb(98, 99, 109);
+    color: #252029;
+    width: 100%;
+    text-shadow: none;
+    border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Energy Bar Background */
+
+
+
+
+.col-md-12.col-xs-6 div.panel:last-child .progress {
+	background: rgba(98, 99, 109, 0.5);
+    height: 18px;
+    border: 0px solid #ffffff;
+	border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Energy Bar Colour */
+
+
+
+
+.col-md-12.col-xs-6 .panel:last-child .progress-bar {
+	background: linear-gradient(to right, rgba(187, 170, 161, 0.5), rgba(187, 170, 161, 1));
+    height: 20px !important;
+    border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Energy Bar Text */
+
+
+
+
+.col-md-12.col-xs-6 div.panel:last-child .progress div {
+    font-weight: 700;
+    font-family: "Firjar", sans-serif;
+    text-align: center;
+    color: #252029;
+    padding-top: 0px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Achievement Bar Background */
+
+
+
+
+div.col-md-12.col-xs-5 .panel:nth-child(2) .progress, .progress-bar progress-bar-success {
+	background: rgba(98, 99, 109, 0.5);
+    height: 18px !important;
+    border: 0px solid #ffffff;
+	border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Achievement Bar Colour */
+
+
+
+
+div.col-md-12.col-xs-5 .panel:nth-child(2) .progress-bar, .progress-bar progress-bar-success {
+	background: linear-gradient(to right, rgba(187, 170, 161, 0.5), rgba(187, 170, 161, 1));
+    height: 19px !important;
+    border-radius: 15px;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+
+
+
+/* Achievement Bar Text */
+
+
+
+
+div.col-md-12.col-xs-5 .panel:nth-child(2) .progress div, .progress-bar progress-bar-success {
+    font-weight: 700;
+    font-family: "Firjar", sans-serif;
+    text-align: center;
+    padding-top: 0px;
+    text-shadow: none;
+    box-shadow: none;
+    color: #252029;
+}
+
+
+
+
+/* ----- "Show/Hide" Chat Button & "Chat Room →" Link Fix ----- */
+
+
+
+
+.col-md-12.col-xs-12 h3 div {
+    justify-content: top !important;
+    margin: 0px;
+    height: 26px;
+}
+
+
+
+
+#btnToggleSidebarChat {
+    width: 44px;
+    height: 24px;
+    border: none;
+	border-radius: 15px;
+    letter-spacing: 0px;
+}
+
+
+
+
+#btnToggleSidebarChat:hover {
+    text-shadow: none;
+}
+
+
+
+
+/* Changes "Chat Room →" to a Button */
+
+
+
+
+.col-md-12.col-xs-12 h3 div a, .col-md-12.col-xs-12 h3 div a:hover {
+    visibility: hidden;
+    font-size: 0px;
+}
+
+
+
+
+.col-md-12.col-xs-12 h3 div a:after {
+	background: rgb(37, 32, 41);
+	color: #62636D;
+    font-family: "Firjar", sans-serif;
+    display: inline-grid;
+    margin-top: 3px;
+    padding: 0px 10px;
+    font-size: 12px;
+    visibility: visible;
+    content: "Chat →";
+    border-radius: 15px !important;
+}
+
+
+.col-md-12.col-xs-12 h3 div a:hover:after {
+	background: rgba(98, 99, 109, 1);
+	color: #252029;
+}
+
+.sidebar button.button {
+	background: rgb(37, 32, 41) !important;
+	color: #62636D !important;
+	font-family: "Firjar", sans-serif;
+    padding-top: 3px;
+    margin-top: -16px;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px;
+}
+
+
+
+
+.sidebar button.button:hover {
+	background: rgba(98, 99, 109, 1) !important;
+	color: #252029 !important;
+    padding-top: 3px;
+    text-shadow: none !important;
+}
+
+
+
+
+/* ----- Default Button Style ----- */
+
+
+
+
+button.button, input {
+	background: rgb(37, 32, 41) !important;
+	color: #62636D !important;
+	font-family: "Firjar", sans-serif;
+    padding-top: 4px;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px; 
+    text-shadow: none !important;
+    
+   
+}
+
+
+
+
+/* Default Button Style (when hovering) */
+
+
+
+
+button.button:hover, input:hover {
+	background: rgba(98, 99, 109, 1) !important;
+	color: #252029 !important;
+    padding-top: 4px;
+    text-shadow: none;
+}
+
+
+
+
+/* ----- BUG BOX BUTTON ----- */ 
+
+
+
+
+a.btn.btn-default.button {
+	background: rgba(37, 32, 41, 0.5) !important;
+	color: #62636D !important;
+	font-family: "Firjar", sans-serif;
+    padding-top: 4px;
+    margin-top: -16px;
+    border: none !important;
+	border-radius: 15px !important;
+    letter-spacing: 0px;
+    text-shadow: none;
+}
+
+
+
+
+/* Bug Box Button (when hovering) */
+
+
+
+
+a.btn.btn-default.button:hover {
+	background: rgba(37, 32, 41, 1)  !important;
+	color: #62636D !important;
+    padding-top: 4px;
+    text-shadow: none;
+}
+
+
+
+
+/* Bug Box Show/Hide Icon */
+
+
+
+
+a.btn.btn-default.button img, a.btn.btn-default.button:hover img {
+    width: 0; /* << "Auto" for visible, "0" for hidden */
+}
+
+
+/* DECEMBER GIFTING */
+
+/* Leave Poop Button */
+
+tbody div.auto.center button.button {
+    text-shadow: none !important;
+}
+
+/* Inner table main panel */
+
+tbody table.table.auto {
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+	color: #62636D !important;
+    border-radius: 15px;
+
+}
+
+/* Condences the inner table a small bit */
+
+tbody table.table.auto td {
+    padding: 6px 10px;
+}
+
+/* Makes the checkbox easier to click (i.e. bigger) */
+
+tbody table.table input[type=checkbox] {
+    height: 20px !important;
+    width: 20px !important;
+}
+
+/* "Choose an item..." */
+
+tbody table.table input#txtFilterItems {
+    background: rgba(98, 99, 109, 0.5);
+    color: #252029 !important;
+    border: 0px solid #252029 !important;
+    border-radius: 15px;
+    height: 36px;
+}
+div#commentBox {
+    background: rgba(98, 99, 109, 0.2);
+    border: none;
+    border-radius: 15px;
+}
+
+/* "Comments will be deleted after 90 days." */
+
+div.comment:last-child {
+    background: none !important;
+    color: #62636D !important;
+}
+
+/* Main comment panels*/
+
+div.comment:nth-child(even) {
+    background: linear-gradient(to right,  rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5)) !important;
+    color: #BBAAA1;
+}
+
+div.comment:nth-child(odd){
+    background: linear-gradient(to left, rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+    color: #AAAAA8;
+}
+
+/* Comment info, "by Username on..." */
+
+div.comment small.text-muted {
+    color: #62636D;
+    
+/* Username Links */
+    a {
+        color: #AAAAA8;
+    }
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+/* Text Bar */
+
+input#comment {
+    background: rgb(37, 32, 41);
+    color: #62636D;
+    padding-left: 10px;
+    border-radius: 15px;
+}
+
+
+input#comment:hover {
+    background: rgba(98, 99, 109, 1) !important;
+    color: #252029;
+    border-radius: 15px;
+}
+
+/* Post Button */
+
+input#postComment {
+    background: rgb(37, 32, 41);
+    color: #62636D;
+    border-radius: 15px;
+    text-shadow: none;
+}
+
+input#postComment:hover {
+    background: rgba(98, 99, 109, 1) !important;
+    color: #252029;
+    text-shadow: none;
+}
+ table.table {
+    border: none !important;
+}
+/* This will change the background for the whole thing */
+
+div.feature.auto.center {
+    background: none;
+    color: #AAAAA8;
+    border: 0px solid #FFF;
+    a {
+        color: #AAAAA8;
+    }
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+/* Le button */
+
+div.feature.auto.center input {
+    background: rgba(0, 0, 0, 0.5);
+    color: #252029;
+    border: 0px solid #FFF;
+    border-radius: 15px;
+    text-shadow: none;
+}
+
+div.feature.auto.center input:hover {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 15px;
+}
+/*
+
+
+/********** DEN BOXES **********/
+
+
+
+
+.boxcontainer {
+	background: none;
+}
+
+
+
+
+.smallbox {
+	float: center;
+	background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+	color: #AAAAA8;
+    font-family: "Firjar", sans-serif;
+	padding-top: 8px;
+    font-size: 14px;
+    border: 1px solid #252029;
+	border-radius: 15px;
+	height: 40px;
+    letter-spacing: 0.5px;
+	width: 500px;
+	overflow: auto;
+    /* Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+
+.mediumbox {
+	float: center;
+	background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+	color: #AAAAA8;
+    font-family: "Firjar", sans-serif;
+	padding-top: 14px;
+    font-size: 14px;
+    border: 1px solid #252029;
+	border-radius: 15px;
+	height: 160px;
+    letter-spacing: 0px;
+	width: 500px;
+	overflow: auto;
+    /* Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+}
+.hoversmall {
+	float: center;
+    background: linear-gradient(to left, rgba(101, 49, 26, 1), rgba(101, 49, 26, 0.5), rgba(37, 32, 41, 0.5), rgba(37, 32, 41, 1)) !important;
+	color: #AAAAA8;
+    font-family: "Firjar", sans-serif;
+	padding: 8px;
+    font-size: 14px;
+    border: 1px solid #252029;
+	border-radius: 8px;
+	height: 40px;
+    letter-spacing: 0px;
+	width: 500px;
+	overflow: hidden;
+    /* Link Colour */
+    a:link, a:visited {
+        color: #AAAAA8;
+    }
+    /* Link Colour (when hovering) */
+    a:hover {
+        color: #6694D3;
+    }
+	overflow: auto;
+    transition: 0.5s
+}
+
+.hoversmall:hover {
+	height: 225px;
+	width: 500px;
+}
+
+/* I used a specific heading here so I could add padding and only have one line show before hovering without the padding being applied to all text, you just have to have <h4>Text here</h4> in your den to apply the style */ 
+
+.hoversmall h4 {
+    font-weight: bold;
+    margin-top: 2px;
+    padding-bottom: 10px;
+    font-size: 14px;
+}
+
+
+/********* LAYOUT FLEXIBILITY ********//*
+
+
+
+
+NOTE: - These styles will affect the way elements/panels show up on smaller layouts (i.e. on mobile) 
+      - It's recommended to right-click, "inspect," and drag the side panel that shows up to preview results! /
+
+
+
+
+/* ----- MEDIUM SIZE(S) ----- */
+
+
+
+
+@media only screen and (max-width: 991px) and (min-width: 769px) {
+        
+    /* Displays Unsorted, Pregnant Lionesses, Overview, and Caves in one line */
+    
+    .col-md-4.col-xs-6.center {
+        width: 33%;
+        display: inline-grid;
+    }
+    .col-md-4.col-xs-6.center .cave-grid {
+        width: 100%;
+    }
+    
+    /* Changes "Create Mound" Panel to a wide button */
+    
+    .col-md-3.col-xs-4.center:last-child {
+        width: 100%;
+    }
+    .col-md-3.col-xs-4.center:last-child .mound-grid {
+        height: 40px;
+        padding: 0px;
+    }
+    .col-md-3.col-xs-4.center:last-child .mound-grid i {
+        display: block;
+        margin-top: -12px;
+    }
+    .col-md-3.col-xs-4.center:last-child img, .col-md-3.col-xs-4.center:last-child br {
+        visibility: hidden;
+        height: 0px;
+        padding: 0px;
+        margin: 0px;
+    }
+    
+    /* Displays Dynasty Row Buttons (King Dynasty, Achievements, etc.) in one line */
+    
+    .col-md-4.col-sm-6.col-xs-6.mb-2.dynastylist {
+        width: 24.5%; /* << If you didn't hide the Showcase tab, set this to 19.5%! */
+        display: block;
+    }
+    div.row.dynastycollection div.left {
+        width: 100%;
+        height: 55%;
+    }
+    @media only screen and (max-width: 608px) {
+        div.row.dynastycollection h3 {
+            font-size: 17px;
+        }
+    }
+    
+}
+
+/* ----- MOBILE/PHONE SIZE(S) ----- */
+
+
+
+
+@media only screen and (max-width: 768px) {
+    
+    /* Displays Unsorted, Pregnant Lionesses, Overview, and Caves in one line */
+    
+    .col-md-4.col-xs-6.center {
+        width: 33%;
+        display: inline-grid;
+    }
+    .col-md-4.col-xs-6.center .cave-grid {
+        width: 100%;
+    }
+    
+    /* Changes "Create Mound" Panel to a wide button */
+    
+    .col-md-3.col-xs-4.center:last-child {
+        width: 100%;
+    }
+    .col-md-3.col-xs-4.center:last-child .mound-grid {
+        height: 40px;
+        padding: 0px;
+    }
+    .col-md-3.col-xs-4.center:last-child .mound-grid i {
+        display: block;
+        margin-top: -12px;
+    }
+    .col-md-3.col-xs-4.center:last-child img, .col-md-3.col-xs-4.center:last-child br {
+        visibility: hidden;
+        height: 0px;
+        padding: 0px;
+        margin: 0px;
+    }
+    
+    /* Displays Dynasty Row Buttons (King Dynasty, Achievements, etc.) in one line */
+    
+    .col-md-4.col-sm-6.col-xs-6.mb-2.dynastylist {
+        width: 24.5%; /* << If you didn't hide the Showcase tab, set this to 19.5%! */
+        display: block;
+    }
+    div.row.dynastycollection div.left {
+        width: 100%;
+        height: 55%;
+    }
+    @media only screen and (max-width: 608px) {
+        div.row.dynastycollection h3 {
+            font-size: 17px;
+        }
+    }
+    
+    /* Displays Breeding Requests, User Log, and Attack History buttons in one line */
+    
+    div.row .col.col-sm-4 {
+        height: 36px;
+        width: 32.5%;
+        float: center;
+        display: inline-grid;
+    }
+    div.row .col.col-sm-4 div.left {
+        width: 100%;
+    }
+    @media only screen and (max-width: 606px) {
+        div.row .col.col-sm-4 {
+            font-size: 12px;
+        }
+    }
+    
+}
