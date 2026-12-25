@@ -1,0 +1,33 @@
+/* Removes the default background */
+
+
+.lionImage img:first-child {
+    visibility: hidden;
+    }
+    
+/* Replaces the background with another one (I picked it right off the wiki instead of image hosting) */
+
+
+.lionImage {
+    background: url('https://i.postimg.cc/YjBGnnVK/Heather-Cleftie.png') no-repeat;
+    }
+
+
+/* "Featured Lion: Heather" Styling (Optional) */
+
+
+.center.b {
+        vertical-align: middle !importants;
+        margin: 0 !important;
+        padding-top: 0px;
+        padding-bottom: 0px !important;
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+
+/* Hides the LION */
+
+
+.lion-image-block {
+    visibility: hidden;
+}
