@@ -9,7 +9,7 @@
 
 
 .lionImage {
-    background: url('https://i.postimg.cc/CKb83fDr/Screenshot-2026-12-25-184351.png') fit no-repeat;
+    background: url('https://i.postimg.cc/CKb83fDr/Screenshot-2026-12-25-184351.png') center center no-repeat;
     }
 
 
@@ -19,8 +19,8 @@
 .center.b {
         vertical-align: middle !importants;
         margin: 0 !important;
-        padding-top: 0px;
-        padding-bottom: 0px !important;
+        padding-top: 2px;
+        padding-bottom: 4px !important;
         background: rgba(0, 0, 0, 0.6);
     }
 
