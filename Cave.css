@@ -9,19 +9,19 @@
 
 
 .lionImage {
-    background: url('https://i.postimg.cc/0QK4FP22/Tala.png') center center no-repeat;
+    background: url('https://i.postimg.cc/0QK4FP22/Tala.png') no-repeat;
     }
 
 
-/* "Featured Lion: Tala, the Beloved" Styling (Optional) */
+/* "Featured Lion: Tala" Styling (Optional) */
 
 
 .center.b {
         vertical-align: middle !important;
         margin: 0 !important;
-        padding-top: 0px;
-        padding-bottom: 0px !important;
-        background: rgba(0, 0, 0, 0.6);
+        padding-top: 1px;
+        padding-bottom: 2px !important;
+        background: rgba(0, 0, 0, 0.9);
     }
 
 
@@ -30,4 +30,3 @@
 
 .lion-image-block {
     visibility: hidden;
-}
