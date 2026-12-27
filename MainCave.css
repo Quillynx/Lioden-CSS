@@ -1,0 +1,32 @@
+/* Removes the default background */
+
+
+.lionImage img:first-child {
+    visibility: hidden;
+    }
+    
+/* Replaces the background with another one (I picked it right off the wiki instead of image hosting) */
+
+
+.lionImage {
+    background: url('https://i.postimg.cc/Hn5YqmcK/Haze.png') no-repeat;
+    }
+
+
+/* "Featured Lion: Tala" Styling (Optional) */
+
+
+.center.b {
+        vertical-align: middle !important;
+        margin: 0 !important;
+        padding-top: 1px;
+        padding-bottom: 2px !important;
+        background: rgba(0, 0, 0, 0.9);
+    }
+
+
+/* Hides the LION */
+
+
+.lion-image-block {
+    visibility: hidden;
